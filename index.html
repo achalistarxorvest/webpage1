@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Development Assistance | Ministry Of Chemicals And Fertilizers</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --fluid-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --nav-offset: 88px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animated Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #0ea5e9, var(--accent));
+      z-index: 50;
+      transition: width 0.1s linear;
+      box-shadow: 0 0 10px rgba(15, 118, 110, 0.45);
+    }
+
+    /* Hero with Animated Mesh Gradient & Floating Orbs */
+    .hero {
+      background: linear-gradient(-45deg, #0f766e, #0d9488, #0284c7, #115e59);
+      background-size: 300% 300%;
+      animation: heroGradient 12s ease infinite;
+      color: #fff;
+      padding: 4.25rem 1.5rem 5.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes heroGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(8px);
+      pointer-events: none;
+    }
+    .hero::before {
+      width: 300px;
+      height: 300px;
+      background: rgba(245, 158, 11, 0.18);
+      bottom: -120px;
+      left: -80px;
+      animation: orbFloatA 9s ease-in-out infinite;
+    }
+    .hero::after {
+      width: 440px;
+      height: 440px;
+      background: rgba(255, 255, 255, 0.1);
+      top: -140px;
+      right: -100px;
+      animation: orbFloatB 11s ease-in-out infinite;
+    }
+    @keyframes orbFloatA {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -25px) scale(1.08); }
+    }
+    @keyframes orbFloatB {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-25px, 30px) scale(1.06); }
+    }
+
+    @keyframes fadeUpIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.9rem;
+      animation: fadeUpIn 0.75s var(--fluid-ease) both;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      animation: fadeUpIn 0.75s var(--fluid-ease) 0.12s both;
+    }
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: transform 0.35s var(--fluid-ease), background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .badge:hover {
+      transform: translateY(-3px) scale(1.06);
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+    }
+    .hero p.dept {
+      font-size: 1.05rem;
+      opacity: 0.93;
+      animation: fadeUpIn 0.75s var(--fluid-ease) 0.22s both;
+    }
+
+    /* Upgraded Fluid Card: 3D Tilt + Radial Spotlight + Shimmer Sweep + Glow Border + Ripple */
+    .fluid-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition:
+        transform 0.38s var(--fluid-ease),
+        box-shadow 0.45s var(--fluid-ease),
+        border-color 0.35s ease,
+        background 0.35s ease;
+      will-change: transform;
+    }
+    /* Cursor-tracked radial spotlight */
+    .fluid-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        300px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(15, 118, 110, 0.16),
+        rgba(245, 158, 11, 0.06) 45%,
+        transparent 72%
+      );
+      opacity: 0;
+      transition: opacity 0.35s var(--fluid-ease);
+      pointer-events: none;
+      z-index: 0;
+    }
+    /* Diagonal glossy shimmer sweep on hover */
+    .fluid-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      pointer-events: none;
+      z-index: 2;
+      transition: left 0.75s var(--fluid-ease);
+    }
+    .fluid-card:hover::before { opacity: 1; }
+    .fluid-card:hover::after { left: 160%; }
+    .fluid-card > * { position: relative; z-index: 1; }
+
+    /* Click Ripple Element */
+    .card-ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: radial-gradient(circle, rgba(15, 118, 110, 0.28) 0%, rgba(245, 158, 11, 0.12) 60%, transparent 100%);
+      animation: rippleOut 0.65s var(--fluid-ease) forwards;
+      pointer-events: none;
+      z-index: 3;
+    }
+    @keyframes rippleOut {
+      to { transform: scale(2.8); opacity: 0; }
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: -2.85rem;
+      margin-bottom: 2.5rem;
+    }
+    .stat-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      animation: fadeUpIn 0.8s var(--fluid-ease) both;
+      cursor: pointer;
+    }
+    .stat-card:nth-child(2) { animation-delay: 0.08s; }
+    .stat-card:nth-child(3) { animation-delay: 0.16s; }
+    .stat-card:nth-child(4) { animation-delay: 0.24s; }
+    .stat-card:hover {
+      box-shadow:
+        0 24px 42px -14px rgba(15, 118, 110, 0.28),
+        0 0 0 1px rgba(15, 118, 110, 0.28),
+        0 0 24px -6px rgba(245, 158, 11, 0.28);
+      border-top-color: var(--accent);
+      background: #ffffff;
+    }
+    .stat-value {
+      font-size: 1.58rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      transition: transform 0.35s var(--fluid-ease), color 0.3s ease;
+    }
+    .stat-card:hover .stat-value {
+      transform: translateX(5px) translateZ(16px);
+      color: var(--primary);
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      transition: transform 0.35s var(--fluid-ease);
+    }
+    .stat-card:hover .stat-label { transform: translateX(3px); }
+
+    /* Sticky Subnav with Sliding Active Pill */
+    .subnav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 18px -8px rgba(15, 23, 42, 0.08);
+    }
+    .subnav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      position: relative;
+      padding: 0.2rem;
+    }
+    .subnav-inner::-webkit-scrollbar { display: none; }
+    .nav-indicator {
+      position: absolute;
+      top: 0.2rem;
+      bottom: 0.2rem;
+      left: 0;
+      width: 0;
+      border-radius: 10px;
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 118, 110, 0.25);
+      box-shadow: 0 4px 12px -4px rgba(15, 118, 110, 0.25);
+      transition:
+        transform 0.42s var(--fluid-ease),
+        width 0.42s var(--fluid-ease),
+        opacity 0.25s ease;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .nav-indicator::after {
+      content: "";
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      bottom: -0.58rem;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    .subnav a {
+      position: relative;
+      z-index: 1;
+      white-space: nowrap;
+      padding: 0.48rem 0.95rem;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.3s var(--fluid-ease), transform 0.3s var(--fluid-ease);
+    }
+    .subnav a:hover {
+      color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+    .subnav a.active {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+    section {
+      scroll-margin-top: var(--nav-offset);
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(30px) scale(0.985);
+      transition:
+        opacity 0.65s var(--fluid-ease),
+        transform 0.65s var(--fluid-ease),
+        box-shadow 0.4s var(--fluid-ease);
+    }
+    section.visible { opacity: 1; transform: translateY(0) scale(1); }
+    section.visible:hover { box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.12); }
+    section h2 {
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 0.55rem;
+      position: relative;
+    }
+    section h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 64px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.5s var(--fluid-ease);
+    }
+    section.visible:hover h2::after { width: 120px; }
+
+    h3.subheading {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin: 1.25rem 0 0.6rem;
+      padding-left: 0.65rem;
+      border-left: 3px solid var(--accent);
+    }
+
+    ul.clean-list { list-style: none; display: grid; gap: 0.65rem; }
+    ul.clean-list li {
+      position: relative;
+      padding-left: 1.55rem;
+      color: var(--muted);
+      transition: transform 0.3s var(--fluid-ease), color 0.3s ease;
+    }
+    ul.clean-list li:hover { transform: translateX(4px); color: var(--text); }
+    ul.clean-list li::before { content: "✓"; position: absolute; left: 0; color: var(--primary); font-weight: 800; }
+    p.body-text { color: var(--muted); margin-bottom: 0.85rem; }
+
+    .timeline { display: grid; gap: 1rem; margin-top: 1rem; }
+    .step-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      opacity: 0;
+      transform: translateX(-14px);
+      cursor: pointer;
+    }
+    section.visible .step-card {
+      opacity: 1;
+      transform: translateX(0);
+      transition-delay: var(--d, 0ms);
+    }
+    .step-card:hover {
+      border-left-color: var(--accent);
+      background: #ffffff;
+      border-color: rgba(15, 118, 110, 0.3);
+      box-shadow:
+        0 18px 30px -12px rgba(15, 118, 110, 0.22),
+        0 0 0 1px rgba(15, 118, 110, 0.14);
+    }
+    .step-title {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+      transition: transform 0.3s var(--fluid-ease), color 0.3s ease;
+    }
+    .step-card:hover .step-title { transform: translateX(4px); color: var(--primary-dark); }
+    .step-desc { font-size: 0.94rem; color: var(--muted); }
+    .step-desc a { color: var(--primary-dark); font-weight: 600; word-break: break-word; }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 0.7rem;
+      overflow: hidden;
+      transition: transform 0.35s var(--fluid-ease), box-shadow 0.35s var(--fluid-ease), border-color 0.3s ease;
+    }
+    .faq-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 14px 24px -12px rgba(15, 118, 110, 0.2);
+    }
+    .faq-q {
+      width: 100%;
+      background: #f8fafc;
+      border: none;
+      padding: 1rem 1.2rem;
+      text-align: left;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      transition: background 0.3s ease;
+    }
+    .faq-q:hover { background: var(--primary-light); }
+    .faq-icon {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      transition: transform 0.35s var(--fluid-ease);
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.45s var(--fluid-ease), padding 0.35s ease, opacity 0.35s ease;
+      padding: 0 1.2rem;
+      color: var(--muted);
+      background: #fff;
+      font-size: 0.94rem;
+    }
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      opacity: 1;
+      padding: 0.9rem 1.2rem 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .doc-box {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.3rem;
+      opacity: 0;
+      transform: translateY(18px);
+      cursor: pointer;
+    }
+    section.visible .doc-box {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: var(--d, 0ms);
+    }
+    .doc-box:hover {
+      background: #ffffff;
+      border-color: rgba(15, 118, 110, 0.42);
+      box-shadow:
+        0 22px 36px -14px rgba(15, 118, 110, 0.24),
+        0 0 0 1px rgba(15, 118, 110, 0.2),
+        0 0 20px -8px rgba(245, 158, 11, 0.24);
+    }
+    .doc-box h3 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.75rem;
+      transition: transform 0.3s var(--fluid-ease);
+    }
+    .doc-box:hover h3 { transform: translateX(4px); }
+    .doc-box ul { list-style: none; display: grid; gap: 0.5rem; font-size: 0.9rem; color: var(--muted); }
+    .doc-box li { padding-left: 1.2rem; position: relative; transition: transform 0.25s ease; }
+    .doc-box li:hover { transform: translateX(3px); }
+    .doc-box li::before { content: "•"; color: var(--accent); font-weight: 900; position: absolute; left: 0; }
+    .doc-box a { color: var(--primary-dark); font-weight: 600; word-break: break-word; }
+
+    footer {
+      text-align: center;
+      padding: 1.75rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 1.35rem; }
+      .hero { padding: 3rem 1.1rem 4.2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="hero">
+    <div class="container">
+      <h1>Market Development Assistance</h1>
+      <div class="badge-row">
+        <span class="badge">Manufacturer</span>
+        <span class="badge">Operator</span>
+        <span class="badge">Institute</span>
+        <span class="badge">Subsidy</span>
+        <span class="badge">Fertilizer</span>
+      </div>
+      <p class="dept">Ministry Of Chemicals And Fertilizers &bull; Department of Fertilizers</p>
+    </div>
+  </header>
+
+  <div class="container" style="padding: 0 1.25rem;">
+    <div class="stats-grid">
+      <div class="stat-card fluid-card" data-tilt="6">
+        <div class="stat-value" data-count="1500" data-prefix="₹" data-suffix=" / MT">₹1,500 / MT</div>
+        <div class="stat-label">Market Development Assistance Rate</div>
+      </div>
+      <div class="stat-card fluid-card" data-tilt="6">
+        <div class="stat-value" data-count="360" data-prefix="₹" data-suffix=" Cr">₹360 Cr</div>
+        <div class="stat-label">Research Gap Funding Corpus (₹3,60,00,00,000/-)</div>
+      </div>
+      <div class="stat-card fluid-card" data-tilt="6">
+        <div class="stat-value" data-count="1451.82" data-decimals="2" data-prefix="₹" data-suffix=" Cr">₹1,451.82 Cr</div>
+        <div class="stat-label">Total Outlay (FY 2023-24 to FY 2025-26)</div>
+      </div>
+      <div class="stat-card fluid-card" data-tilt="6">
+        <div class="stat-value" data-count="2" data-suffix=" Months">2 Months</div>
+        <div class="stat-label">Claim Submission Window After Sale</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="subnav" aria-label="Scheme sections">
+    <div class="subnav-inner" id="subnavInner">
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+      <a href="#details" class="active" aria-current="page">Details</a>
+      <a href="#benefits">Benefits</a>
+      <a href="#eligibility">Eligibility</a>
+      <a href="#process">Application Process</a>
+      <a href="#documents">Documents Required</a>
+      <a href="#faqs">FAQs</a>
+      <a href="#references">Sources</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="details">
+      <h2>Scheme Details</h2>
+      <p class="body-text">The scheme "Market Development Assistance" was launched by the Ministry of Chemicals &amp; Fertilizers, Department of Fertilizers, and the scheme aims to promote organic fertilizers produced at plants under the umbrella Galvanizing Organic Bio-Agro Resources Dhan initiative covering various Bio-Gas and Compressed Bio-Gas support schemes.</p>
+      <p class="body-text">The scheme provides Market Development Assistance at ₹1,500/- per Metric Tonne for the sale of Fermented Organic Manure, Liquid Fermented Organic Manure, and enriched Phosphate Rich Organic Manure, along with gap funding for research from a corpus of ₹3,60,00,00,000/-.</p>
+      <p class="body-text">The applicant must register their manufacturing units on the Galvanizing Organic Bio-Agro Resources Dhan portal and market the fertilizers in conformity with the Fertilizer Control Order specifications.</p>
+    </section>
+
+    <section id="benefits">
+      <h2>Benefits</h2>
+      <ul class="clean-list">
+        <li>Market Development Assistance of ₹1,500/- per Metric Tonne is provided for the sale of Fermented Organic Manure, Liquid Fermented Organic Manure, and enriched Phosphate Rich Organic Manure.</li>
+        <li>A corpus of ₹3,60,00,00,000/- is available for research gap funding, to be utilized only by Central and State Research Institutes or non-private fertilizer cooperatives.</li>
+        <li>The total budget outlay for the scheme is ₹14,51,82,00,000/- for three years from Financial Year 2023-24 to Financial Year 2025-26.</li>
+      </ul>
+
+      <h3 class="subheading">Disbursal</h3>
+      <ul class="clean-list">
+        <li>Assistance is provided only for the quantity sold through Point of Sale machines.</li>
+        <li>Assistance claims must be generated through the Integrated Fertilizer Management System portal using Direct Benefit Transfer.</li>
+        <li>Claims must be submitted within two months of the sale of the organic fertilizers.</li>
+      </ul>
+
+      <h3 class="subheading">Conditions</h3>
+      <ul class="clean-list">
+        <li>Marketing entities must print the Maximum Retail Price along with applicable Market Development Assistance on the bags clearly.</li>
+        <li>Any State subsidy provided on the organic fertilizers must be passed on to the farmers in terms of a lower Maximum Retail Price.</li>
+        <li>Each bag must display its constituents as given in the Fertilizer Control Order, the marketing entities' names, the manufacturer's name, and shelf-life.</li>
+        <li>Marketing entities must ensure that any sale above the printed net Maximum Retail Price is avoided, as it is punishable under the Essential Commodities Act.</li>
+      </ul>
+    </section>
+
+    <section id="eligibility">
+      <h2>Eligibility</h2>
+      <ul class="clean-list">
+        <li>The applicant must be a manufacturing-cum-marketing entity, a Compressed Bio-Gas operator, a Bio-gas operator, a marketer, or a distributor under the umbrella Galvanizing Organic Bio-Agro Resources Dhan initiative.</li>
+        <li>The applicant must be a Fertilizer Marketing Company marketing their organic fertilizers.</li>
+        <li>The applicant must produce organic fertilizers at Bio-Gas or Compressed Bio-Gas plants established under the umbrella Galvanizing Organic Bio-Agro Resources Dhan initiative.</li>
+        <li>The applicant must ensure the Bio-Gas or Compressed Bio-Gas plants are supported under initiatives like the Sustainable Alternative Towards Affordable Transportation scheme, the Waste to Energy programme, or the Swachh Bharat Mission.</li>
+        <li>The applicant must register the Bio-Gas or Compressed Bio-Gas units with the Galvanizing Organic Bio-Agro Resources Dhan portal of the Department of Drinking Water &amp; Sanitation as a pre-requisite condition.</li>
+        <li>The applicant must market Fermented Organic Manure, Liquid Fermented Organic Manure, or enriched Phosphate Rich Organic Manure.</li>
+        <li>The applicant must market the organic fertilizers in packed form.</li>
+        <li>The applicant must ensure the organic fertilizers conform to the specifications mentioned in the Fertilizer Control Order, 1985.</li>
+        <li>The applicant must undergo quality testing at Government notified laboratories or National Accreditation Board for Testing and Calibration Laboratories accredited private laboratories.</li>
+      </ul>
+
+      <h3 class="subheading">Relaxations</h3>
+      <ul class="clean-list">
+        <li>The applicant may market the fertilizers in bulk or loose form on an experimental basis subject to necessary notifications by the Department of Agriculture &amp; Farmers Welfare.</li>
+        <li>Primary Agricultural Cooperative Societies may be engaged as aggregators by the Fertilizers Marketing Companies or manufacturers, wherever feasible.</li>
+      </ul>
+
+      <h3 class="subheading">Post-Selection Conditions</h3>
+      <ul class="clean-list">
+        <li>The applicant must maintain records of a permanent nature in continuity year after year.</li>
+        <li>The applicant must make all permanent records available to the Department of Fertilizers or the Fertilizer Flying Squad for audit and verification.</li>
+      </ul>
+    </section>
+
+    <section id="process">
+      <h2>Application Process (Online)</h2>
+
+      <h3 class="subheading">Registration Process</h3>
+      <div class="timeline">
+        <div class="step-card fluid-card" style="--d: 40ms;" data-tilt="2.5">
+          <div class="step-title">Step 1: Accessing the Portal for Pre-requisite Registration</div>
+          <div class="step-desc">The applicant must access the Unified Galvanizing Organic Bio-Agro Resources Dhan portal of the Department of Drinking Water &amp; Sanitation to register their Bio-Gas or Compressed Bio-Gas manufacturing units.</div>
+        </div>
+        <div class="step-card fluid-card" style="--d: 100ms;" data-tilt="2.5">
+          <div class="step-title">Step 2: Submitting Details for Registration</div>
+          <div class="step-desc">The applicant must submit all necessary plant and operational details on the portal to obtain the mandatory registration number required to avail the assistance.</div>
+        </div>
+      </div>
+
+      <h3 class="subheading">Application Process</h3>
+      <div class="timeline">
+        <div class="step-card fluid-card" style="--d: 150ms;" data-tilt="2.5">
+          <div class="step-title">Step 3: Intimation of Willingness to the Department</div>
+          <div class="step-desc">The applicant must submit a physical letter intimating their willingness to market the organic fertilizers to the Department of Fertilizers.</div>
+        </div>
+        <div class="step-card fluid-card" style="--d: 200ms;" data-tilt="2.5">
+          <div class="step-title">Step 4: Submission of Annexures</div>
+          <div class="step-desc">
+            The applicant must attach the required operational details as per
+            <a href="https://fert.gov.in/sites/default/files/Guidelines%20on%20Market%20Development%20Assistance%20(MDA)%20for%20Promotion%20of%20Organic%20Fertilizers%20-%20Regarding%20(20-09-2023)_0.pdf" target="_blank" rel="noopener noreferrer">Annexure-I</a> (for Fertilizer Marketing Companies) or
+            <a href="https://fert.gov.in/sites/default/files/Guidelines%20on%20Market%20Development%20Assistance%20(MDA)%20for%20Promotion%20of%20Organic%20Fertilizers%20-%20Regarding%20(20-09-2023)_0.pdf" target="_blank" rel="noopener noreferrer">Annexure-II</a> (for Manufacturers) along with the intimation letter for formal approval.
+          </div>
+        </div>
+        <div class="step-card fluid-card" style="--d: 250ms;" data-tilt="2.5">
+          <div class="step-title">Step 5: Registration on the Integrated Fertilizer Management System Portal</div>
+          <div class="step-desc">The applicant must register on the newly introduced module on the Integrated Fertilizer Management System portal where the Department of Fertilizers will allot a unique identification number to the manufacturing units.</div>
+        </div>
+        <div class="step-card fluid-card" style="--d: 300ms;" data-tilt="2.5">
+          <div class="step-title">Step 6: Uploading Operational Data</div>
+          <div class="step-desc">The applicant must use the allotted identification number to upload the quantity of organic fertilizers produced, data relating to sales, Maximum Retail Price, remaining stock, and quality certificates on the Integrated Fertilizer Management System portal.</div>
+        </div>
+      </div>
+
+      <h3 class="subheading">Post-Application Processes</h3>
+      <div class="timeline">
+        <div class="step-card fluid-card" style="--d: 350ms;" data-tilt="2.5">
+          <div class="step-title">Step 7: Quality Testing and Certification</div>
+          <div class="step-desc">The applicant must ensure batch-wise or dispatch-wise quality testing at accredited laboratories and get the test reports validated by the State Agriculture Department or State Energy Development Agency to receive the 'B2-MDA' certificate.</div>
+        </div>
+        <div class="step-card fluid-card" style="--d: 400ms;" data-tilt="2.5">
+          <div class="step-title">Step 8: Generating Benefit Claims</div>
+          <div class="step-desc">The applicant must generate Direct Benefit Transfer claims through the Integrated Fertilizer Management System portal using the prescribed Annexure within two months from the month of sale.</div>
+        </div>
+        <div class="step-card fluid-card" style="--d: 450ms;" data-tilt="2.5">
+          <div class="step-title">Step 9: Submission of Claim Documentation</div>
+          <div class="step-desc">The applicant must submit a copy of the Quality Certificate along with the claim for Market Development Assistance payment for that particular month to the Department of Fertilizers to receive the financial disbursement.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="documents">
+      <h2>Documents Required</h2>
+      <div class="docs-grid">
+        <div class="doc-box fluid-card" style="--d: 60ms;" data-tilt="4">
+          <h3>Application Stage Documents</h3>
+          <ul>
+            <li>Letter Intimating Willingness to Market Organic Fertilizers.</li>
+            <li>Purchasing Agreement for Supply of Fermented Organic Manure, Liquid Fermented Organic Manure, or Phosphate Rich Organic Manure (Required if marketing through Fertilizer Marketing Companies).</li>
+            <li>Details of Fertilizer Marketing Companies Document (<a href="https://fert.gov.in/sites/default/files/Guidelines%20on%20Market%20Development%20Assistance%20(MDA)%20for%20Promotion%20of%20Organic%20Fertilizers%20-%20Regarding%20(20-09-2023)_0.pdf" target="_blank" rel="noopener noreferrer">Annexure-I</a>).</li>
+            <li>Details of Organic Fertilizer Manufacturer Document (<a href="https://fert.gov.in/sites/default/files/Guidelines%20on%20Market%20Development%20Assistance%20(MDA)%20for%20Promotion%20of%20Organic%20Fertilizers%20-%20Regarding%20(20-09-2023)_0.pdf" target="_blank" rel="noopener noreferrer">Annexure-II</a>).</li>
+            <li>Tax Identification Number Certificate of the Company.</li>
+            <li>Permanent Account Number Card of the Company.</li>
+            <li>Bank Account Details (Account Number, Indian Financial System Code, Name of Account Holder, Address of the Bank).</li>
+            <li>Galvanizing Organic Bio-Agro Resources Dhan Portal Registration Certificate.</li>
+          </ul>
+        </div>
+        <div class="doc-box fluid-card" style="--d: 140ms;" data-tilt="4">
+          <h3>Benefit Disbursal Documents</h3>
+          <ul>
+            <li>Quantity Certificate for Organic Fertilizers (Proforma 'B1-MDA').</li>
+            <li>Quality Certificate for Organic Fertilizers (Proforma 'B2-MDA').</li>
+            <li>Quality Test Report from a Government Notified Laboratory or National Accreditation Board for Testing and Calibration Laboratories Accredited Private Laboratory.</li>
+            <li>Proforma for Claiming Payment of Market Development Assistance (Annexure) with the Digital Signature of the Chartered Accountant or Statutory Auditor and the Authorized Officer.</li>
+          </ul>
+        </div>
+        <div class="doc-box fluid-card" style="--d: 220ms;" data-tilt="4">
+          <h3>Verification and Audit Documents</h3>
+          <ul>
+            <li>Stock Registers Showing Opening Balance, Production, Quantity Dispatched, and Closing Balance.</li>
+            <li>Daily Report of Production and Stock Authenticated by the Production Manager.</li>
+            <li>Dispatch and Stock Transfer Advice Serially Numbered and Signed by the Sales Manager.</li>
+            <li>Dispatch Instructions Issued from Headquarters.</li>
+            <li>Gate Passes Bearing Printed Serial Numbers.</li>
+            <li>Register of Gate Passes Issued.</li>
+            <li>Register of Dispatches.</li>
+            <li>Sales Invoices Serially Numbered and Supported by Warehouse Delivery Notes.</li>
+            <li>Sales Day Book.</li>
+            <li>Delivery Challan Signed by the Receiver in Confirmation of Receipt.</li>
+            <li>Stock Register of Raw Materials Purchased and Consumed.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faqs">
+      <h2>Frequently Asked Questions</h2>
+      <div id="faq-container"></div>
+    </section>
+
+    <section id="references">
+      <h2>Sources &amp; References</h2>
+      <ul class="clean-list">
+        <li>Guidelines: <a href="https://fert.gov.in/sites/default/files/Guidelines%20on%20Market%20Development%20Assistance%20(MDA)%20for%20Promotion%20of%20Organic%20Fertilizers%20-%20Regarding%20(20-09-2023)_0.pdf" target="_blank" rel="noopener noreferrer" style="color: var(--primary-dark); word-break: break-all;">https://fert.gov.in/sites/default/files/Guidelines%20on%20Market%20Development%20Assistance%20(MDA)%20for%20Promotion%20of%20Organic%20Fertilizers%20-%20Regarding%20(20-09-2023)_0.pdf</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Market Development Assistance &bull; Ministry Of Chemicals And Fertilizers
+  </footer>
+
+  <script>
+    // Spotlight + Subtle 3D Tilt + Click Ripple on Cards
+    function attachInteractiveCard(el) {
+      const maxTilt = parseFloat(el.dataset.tilt || "0");
+
+      el.addEventListener("mousemove", (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        el.style.setProperty("--mx", `${x}px`);
+        el.style.setProperty("--my", `${y}px`);
+        if (maxTilt > 0) {
+          const rx = ((y / rect.height) - 0.5) * -maxTilt;
+          const ry = ((x / rect.width) - 0.5) * maxTilt;
+          el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px) scale(1.015)`;
+        }
+      });
+
+      el.addEventListener("mouseleave", () => {
+        if (maxTilt > 0) el.style.transform = "";
+      });
+
+      el.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        const rect = el.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height) * 0.7;
+        const ripple = document.createElement("span");
+        ripple.className = "card-ripple";
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+        ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+        el.appendChild(ripple);
+        ripple.addEventListener("animationend", () => ripple.remove());
+      });
+    }
+    document.querySelectorAll(".fluid-card").forEach(attachInteractiveCard);
+
+    // Animated Number Counters for Stats
+    function animateCounter(el) {
+      const target = parseFloat(el.dataset.count);
+      const decimals = parseInt(el.dataset.decimals || "0", 10);
+      const prefix = el.dataset.prefix || "";
+      const suffix = el.dataset.suffix || "";
+      const duration = 950;
+      const start = performance.now();
+
+      function frame(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const val = target * eased;
+        const formatted = decimals > 0
+          ? val.toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+          : Math.round(val).toLocaleString("en-IN");
+        el.textContent = `${prefix}${formatted}${suffix}`;
+        if (progress < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    document.querySelectorAll("[data-count]").forEach(animateCounter);
+
+    // FAQs
+    const faqs = [
+      ["To be eligible to receive the financial assistance for promoting organic fertilizers, what specific online registration must I complete beforehand?", "You must register your Bio-Gas or Compressed Bio-Gas units on the unified Galvanizing Organic Bio-Agro Resources Dhan portal managed by the Department of Drinking Water and Sanitation."],
+      ["If I want to ensure my organic manure qualifies for the monetary support, where should I get the mandatory quality testing conducted?", "Quality testing must be ensured at laboratories notified by the Government or private laboratories accredited by the National Accreditation Board for Testing and Calibration Laboratories."],
+      ["I represent a private fertilizer cooperative and want to apply for the research and development financial support; am I eligible to access this specific funding?", "No, the ₹3,60,00,00,000/- corpus for research and gap funding can only be utilized by Central or State Research Institutes and non-private fertilizer cooperatives."],
+      ["Which exact types of organic fertilizers must my manufacturing plant produce to be considered eligible for the financial support of ₹1,500/- per Metric Tonne?", "You must produce Fermented Organic Manure, Liquid Fermented Organic Manure, or enriched Phosphate Rich Organic Manure as by-products of your registered plants."],
+      ["After getting my fertilizer products tested at an accredited laboratory, who must validate the resulting quality test report before I can proceed?", "The quality test report must be validated by the State Agriculture Department or the State Energy Development Agency before they can issue the required certification."],
+      ["What are my ongoing obligations regarding the documentation and maintenance of operational records once I am selected to receive the promotional funding?", "You are required to maintain permanent records in continuity year after year and make them available for audit or verification when requested by authorized agencies."],
+      ["How must I execute the sales of my eligible organic manure products to ensure I can successfully claim the financial disbursement later?", "The financial support is permitted only for the precise quantity of fertilizers that are successfully sold to farmers through official Point of Sale machines."],
+      ["Once I have successfully sold my approved organic manure products, within what precise timeframe must I submit my claim to receive the monetary benefit?", "You are required to generate and submit your direct benefit transfer claims within exactly two months from the month the product was sold."],
+      ["When packaging my approved organic manure for retail sale, what specific pricing and promotional details am I legally required to print on the bags?", "You must clearly print the Maximum Retail Price along with the applicable promotional assistance amount on each package to ensure complete transparency for the buyers."],
+      ["If my manufacturing entity chooses to market the organic manure exclusively in packed form, how frequently must the quality testing be conducted?", "When marketing your products in a packed format, you must ensure that a quality test is meticulously carried out for every single batch produced."],
+      ["Apart from the pricing details, what other mandatory manufacturing and product information must be visibly displayed on every bag of the eligible manure?", "Each bag must prominently display its constituents, the names of the marketing entities, the manufacturer's name, and the product's exact shelf-life."],
+      ["Under which specific national initiatives or programs must my biogas plant be supported to ensure I meet the core manufacturing eligibility criteria?", "Your plant must be supported under initiatives like the Sustainable Alternative Towards Affordable Transportation, the Waste to Energy programme, or the Swachh Bharat Mission."],
+      ["What specific national regulatory standards must my manufactured organic manure products adhere to in order to qualify for the promotional funding?", "Your products must be in strict conformity with the quality specifications mentioned in the Fertilizer Control Order of 1985, along with any subsequent amendments."],
+      ["What specific types of business operations or corporate entities are formally permitted to apply for the promotional funding for organic fertilizers?", "Manufacturing-cum-marketing entities, Compressed Bio-Gas operators, Bio-gas operators, marketers, distributors, and established Fertilizer Marketing Companies are formally eligible to participate."]
+    ];
+
+    const faqContainer = document.getElementById("faq-container");
+    faqs.forEach(([q, a]) => {
+      const item = document.createElement("div");
+      item.className = "faq-item fluid-card";
+      item.innerHTML = `<button class="faq-q"><span>Q: ${q}</span><span class="faq-icon">+</span></button><div class="faq-a">A: ${a}</div>`;
+      item.querySelector(".faq-q").addEventListener("click", () => item.classList.toggle("open"));
+      attachInteractiveCard(item);
+      faqContainer.appendChild(item);
+    });
+
+    // Scroll Reveal + Sliding Active Nav Indicator + Progress Bar
+    const sections = Array.from(document.querySelectorAll("section"));
+    const navLinks = Array.from(document.querySelectorAll(".subnav a"));
+    const navIndicator = document.getElementById("navIndicator");
+    const scrollProgress = document.getElementById("scrollProgress");
+    let activeId = "";
+
+    function moveIndicator(link) {
+      if (!link || !navIndicator) return;
+      navIndicator.style.width = `${link.offsetWidth}px`;
+      navIndicator.style.transform = `translateX(${link.offsetLeft}px)`;
+      navIndicator.style.opacity = "1";
+    }
+
+    function setActiveTab(id) {
+      if (id === activeId) return;
+      activeId = id;
+      navLinks.forEach((link) => {
+        const isMatch = link.getAttribute("href") === `#${id}`;
+        link.classList.toggle("active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "page");
+          moveIndicator(link);
+          link.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.08 });
+    sections.forEach((sec) => revealObserver.observe(sec));
+
+    function onScroll() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 0 && scrollProgress) {
+        scrollProgress.style.width = `${Math.min((window.scrollY / docHeight) * 100, 100)}%`;
+      }
+
+      const scrollPos = window.scrollY + 145;
+      let currentId = sections[0]?.id || "details";
+      for (const sec of sections) {
+        if (sec.offsetTop <= scrollPos) currentId = sec.id;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        currentId = sections[sections.length - 1]?.id || currentId;
+      }
+      setActiveTab(currentId);
+    }
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => setActiveTab(link.getAttribute("href").slice(1)));
+    });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => moveIndicator(document.querySelector(".subnav a.active")));
+    window.addEventListener("hashchange", () => {
+      const id = location.hash.replace("#", "");
+      if (id) setActiveTab(id);
+    });
+    window.addEventListener("load", () => {
+      const initial = location.hash.replace("#", "") || sections[0]?.id || "details";
+      activeId = "";
+      setActiveTab(initial);
+      onScroll();
+    });
+  </script>
+</body>
+</html>
